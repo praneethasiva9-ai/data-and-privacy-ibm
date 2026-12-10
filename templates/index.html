@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Awareness Checker</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header><div class="wrap"><p class="tag">PERSONAL DATA SAFETY TOOL</p>
+<h1>Privacy Awareness Checker</h1><p>Understand how sensitive different types of personal information can be.</p></div></header>
+<main class="wrap">
+<section class="card"><h2>Check your data type</h2>
+<p>Select a type of information to see its privacy risk level and a safety tip.</p>
+<form method="POST"><label for="data_type">Data category</label>
+<select id="data_type" name="data_type" required><option value="">-- Choose a data type --</option>
+{% for item in data_types %}<option value="{{ item }}">{{ item }}</option>{% endfor %}
+</select><button type="submit">Check privacy level</button></form></section>
+{% if result %}<section class="card result"><p class="tag">CHECK RESULT</p><h2>{{ result.kind }}</h2>
+<span class="risk {{ result.risk|lower|replace(' ', '-') }}">{{ result.risk }} Risk</span>
+<p><b>Safety tip:</b> {{ result.advice }}</p></section>{% endif %}
+<section class="card"><div class="heading"><div><p class="tag">RECENT ACTIVITY</p><h2>Check history</h2></div>
+<form method="POST" action="/clear"><button class="light" type="submit">Clear history</button></form></div>
+{% if history %}<div class="scroll"><table><tr><th>Data type</th><th>Risk level</th><th>Checked at</th></tr>
+{% for row in history %}<tr><td>{{ row.data_type }}</td><td>{{ row.risk }}</td><td>{{ row.checked_at }}</td></tr>{% endfor %}
+</table></div>{% else %}<p class="empty">No checks yet. Select a data type above to begin.</p>{% endif %}</section>
+<section class="card"><h2>Privacy basics</h2><ul><li>Use strong, unique passwords.</li>
+<li>Think before posting personal details online.</li><li>Only provide information to services you trust.</li>
+<li>Review privacy settings on your accounts.</li></ul></section>
+<p class="disclaimer">Educational demo only. Risk levels are simplified examples, not a formal security assessment. Never enter actual personal information or passwords.</p>
+</main><footer>Privacy Awareness Checker · Python + Flask + HTML + CSS + SQLite</footer>
+</body></html>
